@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serge LAVOE | Développeur & UI/UX Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: white; cursor: none; overflow-x: hidden; }
+        .electric-blue { color: #00d4ff; }
+        .neon-pink { color: #ff007f; }
+        .bg-gradient-premium { background: linear-gradient(135deg, #00d4ff 0%, #ff007f 100%); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .custom-cursor { width: 20px; height: 20px; background: white; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transition: transform 0.1s; }
+        .project-card:hover .project-img { transform: scale(1.05); }
+        .timeline-dot { width: 12px; height: 12px; background: #00d4ff; border-radius: 50%; position: absolute; left: -6px; }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center glass">
+        <div class="text-2xl font-extrabold tracking-tighter">LAVOE<span class="electric-blue">KODJO</span>SERGE</div>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+            <a href="#about" class="hover:electric-blue transition">À Propos</a>
+            <a href="#projects" class="hover:electric-blue transition">Projets</a>
+            <a href="#skills" class="hover:electric-blue transition">Compétences</a>
+            <a href="#contact" class="hover:neon-pink transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="min-h-screen flex flex-col md:flex-row items-center justify-center px-8 pt-20">
+        <div class="md:w-1/2 space-y-6">
+            <h2 class="text-lg uppercase tracking-widest color:white font-semibold">Bienvenue dans mon univers</h2>
+            <h1 class="text-6xl md:text-8xl font-extrabold leading-none">KODJO SERGE <br> <span class="electric-blue">LAVOE</span></h1>
+            <div class="h-12 overflow-hidden">
+                <div id="text-rotator" class="text-2xl md:text-3xl text-gray-400 font-light">
+                    <p>Développeur Front-End</p>
+                    <p>Concepteur d'interfaces graphiques</p>
+                    <p>Étudiant en Developpement d'application (ESIG)</p>
+                </div>
+            </div>
+            <div class="flex space-x-4 pt-4">
+                <a href="#" class="px-8 py-4 bg-gradient-premium rounded-full font-bold hover:scale-105 transition">Télécharger CV</a>
+                <a href="#projects" class="px-8 py-4 border border-white/20 rounded-full font-bold hover:bg-white hover:text-black transition">Mes Projets</a>
+            </div>
+        </div>
+        <div class="md:w-1/3 mt-12 md:mt-0 relative">
+            <div class="w-full h-[450px] bg-gray-800 rounded-2xl overflow-hidden glass relative z-10 ">
+                <img src="serge.png" alt="Serge LAVOE" class="w-full h-full  grayscale hover:grayscale-0 transition duration-700 pt-[-20px] object-center object-cover position-relative">
+            </div>
+            <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-electric-blue rounded-2xl -z-0"></div>
+        </div>
+    </section>
+
+    <!-- 2. À PROPOS -->
+    <section id="about" class="py-32 px-8 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h3 class="text-4xl font-bold mb-8">Parcours <span class="electric-blue text-sm uppercase tracking-tighter">.</span></h3>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Actuellement en Licence Informatique, je me spécialise dans la création d'applications robustes et d'interfaces utilisateur immersives. Mon approche combine la rigueur de l'analyse (UML/MERISE) et la créativité du design moderne.
+                    Au cours de ma formation en Licence en Informatique, j'ai développé des compétences solides aussi bien en développement logiciel qu'en analyse, conception et gestion de projets informatiques.
+                    Cette formation m'a permis d'acquérir une vision complète du cycle de développement d'une application,
+                    depuis l'analyse des besoins jusqu'au déploiement.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="glass p-4 rounded-lg">
+                        <h4 class="font-bold electric-blue">Analyse</h4>
+                        <p class="text-xs text-gray-500">UML, MERISE, Systèmes</p>
+                    </div>
+                    <div class="glass p-4 rounded-lg">
+                        <h4 class="font-bold neon-pink">Design</h4>
+                        <p class="text-xs text-gray-500">UI/UX, Figma, Photoshop</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="">
+                <h3 class="text-4xl font-bold mb-8">Compétences</span></h3>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Je maîtrise un large éventail de technologies et d'outils, allant du développement web (HTML, CSS, JavaScript,Python,Flutter) à la conception d'interfaces utilisateur (Figma, Photoshop). Mon objectif est de créer des expériences numériques engageantes et intuitives. <br>
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8"> Développement Web</span><br>
+                    Maîtrise des technologies HTML5, CSS3 et JavaScript.
+                    Conception et développement de sites web responsives.
+                    Initiation aux frameworks et aux bonnes pratiques du développement web
+                    Création d'interfaces modernes et ergonomiques.
+                </p>
+
+                 <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8"> Programmation</span><br>
+                    Résolution de problèmes algorithmiques.
+                    Manipulation des fichiers, fonctions et structures de données.
+                    Programmation en Python.
+                    Développement d'applications suivant les principes de la programmation structurée.
+                </p>
+
+                 <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8"> Conception UML</span><br>
+                    Analyse des besoins utilisateurs.
+                    Cas d'utilisation
+                    Réalisation de diagrammes UML :
+                    Séquences;
+                    Classes;
+                    États-transitions;
+                    Activités.
+                    Modélisation orientée objet.
+                </p>
+                
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8"> MERISE</span><br>
+                    Analyse des systèmes d'information.
+                    Élaboration des différents modèles :
+                    MLD (Modèle Logique des Données)
+                    MCD (Modèle Conceptuel des Données)
+                    Construction de dictionnaires de données.
+                    MPD (Modèle Physique des Données)
+                    Analyse fonctionnelle d'entreprises et de processus métiers.
+                </p>
+                
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">Analyse des systèmes d'information</span><br>
+                   Étude et modélisation des processus métier.
+                   Identification des besoins fonctionnels.
+                   Analyse des flux d'informations.
+                   Proposition de solutions informatiques adaptées.
+                </p>
+
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">Bases de données</span><br>
+                   Conception de bases de données relationnelles.
+                   Modélisation des données.
+                   Utilisation des SGBD et des SGBDR.
+                   Compréhension des architectures de gestion de données.
+                </p>
+
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">Réseaux informatiques</span><br>
+                   Concepts fondamentaux des réseaux.
+                   Services réseau et supervision.
+                   Architecture réseau d'entreprise.
+                </p>
+
+                 <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">UI/UX Design</span><br>
+                  Conception d'interfaces utilisateur modernes.
+                  Création de prototypes interactifs.
+                  Réalisation de maquettes avec Figma.
+                  Hiérarchie visuelle, navigation et accessibilité.
+                  Principes d'expérience utilisateur (UX).
+                </p>
+
+               
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">Design Graphique</span><br>
+                    Création de supports visuels avec Photoshop.
+                    Réalisation de visuels destinés au web et aux réseaux sociaux.
+                    Conception d'identités visuelles.
+                </p>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    <span class="electric-blue font-bold mb-10 mt-8">Gestion de projet</span><br>
+                    Analyse des besoins.
+                    Organisation des différentes phases d'un projet informatique.
+                    Documentation technique.
+                    Planification des tâches.<br>
+                    <span class="electric-blue font-bold mb-10 mt-8">Git & GitHub</span>
+                    Travail collaboratif.
+                    Création et gestion de dépôts GitHub.
+                    Gestion de versions avec Git.
+                    Collaboration sur des projets de développement.
+                    Utilisation des principales commandes Git.<br>
+                    <span class="electric-blue font-bold mb-10 mt-8">Qualité logicielle</span><br>
+                    Étude des critères de qualité d'un logiciel.
+                    Application des bonnes pratiques de développement.
+                    Compréhension des normes de qualité. <br>
+                    <span class="electric-blue font-bold mb-10 mt-8">Mathématiques appliquées à l'informatique</span><br>
+                    Dichotomie
+                    Méthodes numériques :
+                    Point fixe
+                    Newton
+                    Résolution d'équations non linéaires.
+                </p>
+
+            <div class="grid grid-cols-3 gap-4 opacity-50">
+                <!-- Tech Icons Placeholder -->
+                <i data-lucide="code-2" class="w-12 h-12"></i>
+                <i data-lucide="layers" class="w-12 h-12"></i>
+                <i data-lucide="database" class="w-12 h-12"></i>
+                <i data-lucide="figma" class="w-12 h-12"></i>
+                <i data-lucide="github" class="w-12 h-12"></i>
+                <i data-lucide="cpu" class="w-12 h-12"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROJETS ACADÉMIQUES -->
+    <section id="projects" class="py-20 px-8 bg-[#0d0d0d]">
+        <h3 class="text-4xl font-bold mb-16 text-center text-white">Projets Sélectionnés</span></h3>
+        <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            
+            <!-- Projet 1 -->
+            <div class="project-card glass rounded-2xl overflow-hidden group">
+                <div class="h-48 bg-gray-900 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80" class="project-img w-full h-full object-cover transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">Gestion Agricole</h4>
+                    <p class="text-gray-400 text-sm mb-4">Analyse complète sous MERISE pour l'optimisation des stocks et récoltes.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">SQL</span>
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">Analyse</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <a href="#" class="text-xs font-bold hover:electric-blue flex items-center"><i data-lucide="github" class="w-4 h-4 mr-1"></i> Code</a>
+                        <a href="#" class="text-xs font-bold hover:neon-pink flex items-center"><i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 2 (Vente Moto) -->
+            <div class="project-card glass rounded-2xl overflow-hidden group">
+                <div class="h-48 bg-gray-900">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHSoianZ0o-fl4hJBRDKyZGbeuGIieOPP-0Q&s" class="project-img w-full h-full object-cover transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">GarageSpark</h4>
+                    <p class="text-gray-400 text-sm mb-4">Garage Spark souhaite moderniser et centraliser la gestion de ses activités afin
+                        meilleure expérience client. Cette application est destinée à la gestion
+                        d’augmenter sa productivité, améliorer l'organisation interne et offrir une
+                        gérer les clients, les véhicules, les interventions, les rendez-vous et la
+                        quotidienne des opérations du garage. Elle sera utilisée par les employés pour
+                        facturation.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">UI/UX</span>
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">Figma</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <a href="https://www.figma.com/design/ojotFhXXiVmGoOe7gTKuug/Garage-spark?node-id=0-1&t=XvxVMfFkAdfB5BTr-1" class="text-xs font-bold hover:electric-blue flex items-center"><i data-lucide="github" class="w-4 h-4 mr-1"></i> Figma</a>
+                        <a href="https://garagespark.org/" class="text-xs font-bold hover:neon-pink flex items-center"><i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projet 3 (Portfolio) -->
+            <div class="project-card glass rounded-2xl overflow-hidden group">
+                <div class="h-48 bg-gray-900">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80" class="project-img w-full h-full object-cover transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">Portfolio Minimaliste</h4>
+                    <p class="text-gray-400 text-sm mb-4">Ce site même, conçu avec Google Site pour la performance.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">UI/UX</span>
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">Google Site</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <a href="#" class="text-xs font-bold hover:electric-blue flex items-center"><i data-lucide="github" class="w-4 h-4 mr-1"></i> Code</a>
+                        <a href="https://sites.google.com/view/sergelavoe/accueil" class="text-xs font-bold hover:neon-pink flex items-center"><i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Projet 4 (E-Commerce) -->
+            <div class="project-card glass rounded-2xl overflow-hidden group">
+                <div class="h-48 bg-gray-900">
+                    <img src="https://full-news.tg/wp-content/uploads/2019/09/E-COMMERCE.png" class="project-img w-full h-full object-cover transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h4 class="text-xl font-bold mb-2">Gestion E-Commerce</h4>
+                    <p class="text-gray-400 text-sm mb-4">Application de gestion d' E-Commerce pour la vente en ligne.</p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">Java script</span>
+                        <span class="text-[10px] px-2 py-1 bg-white/10 rounded">Figma</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                        <a href="#" class="text-xs font-bold hover:electric-blue flex items-center"><i data-lucide="github" class="w-4 h-4 mr-1"></i> Code</a>
+                        <a href="#" class="text-xs font-bold hover:neon-pink flex items-center"><i data-lucide="external-link" class="w-4 h-4 mr-1"></i> En cours</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. FORMATION (TIMELINE) -->
+    <section class="py-20 px-8 max-w-4xl mx-auto">
+        <h3 class="text-3xl font-bold mb-12 flex items-center"><i data-lucide="graduation-cap" class="mr-4 electric-blue"></i> Formation</h3>
+        <div class="border-l-2 border-white/10 ml-4 space-y-12">
+            <div class="relative pl-10">
+                <div class="timeline-dot"></div>
+                <h4 class="text-xl font-bold">Licence en Informatique</h4>
+                <p class="text-sm text-gray-500">Université ESIG GLOBAL SUCCESS | 2024 - Présent</p>
+                <p class="text-gray-400 mt-2">Developpement d'application Web et Mobile.</p>
+            </div>
+            <div class="relative pl-10">
+                <div class="timeline-dot" style="background: #ff007f;"></div>
+                <h4 class="text-xl font-bold">Certification UI/UX Design</h4>
+                <p class="text-sm text-gray-500">Google Coursera | 2023</p>
+            </div>
+            <div class="relative pl-10">
+                <div class="timeline-dot" style="background: #ecb10f;"></div>
+                <h4 class="text-xl font-bold">Certification GARAGE SPARK</h4>
+                <p class="text-sm text-gray-500">ESIG GLOBAL SUCCESS | semaine de professionnalisation 2025</p>
+                <p class="text-gray-400 mt-2">Garage Spark souhaite moderniser et centraliser la gestion de ses activités afin
+                        meilleure expérience client. Cette application est destinée à la gestion
+                        d’augmenter sa productivité, améliorer l'organisation interne et offrir une
+                        gérer les clients, les véhicules, les interventions, les rendez-vous et la
+                        quotidienne des opérations du garage. Elle sera utilisée par les employés pour
+                        facturation.</p>
+            </div>
+               <div class="relative pl-10">
+                <div class="timeline-dot" style="background: #0fec51;"></div>
+                <h4 class="text-xl font-bold">Certification SECOPS</h4>
+                <p class="text-sm text-gray-500">ESIG GLOBAL SUCCESS | semaine de professionnalisation 2026</p>
+                <p class="text-gray-400 mt-2">L’objectif principal est de fournir une infrastructure capable de :
+                    	Gérer les droits d’accès,
+                    	Centraliser les utilisateurs et groupes,
+                    	Offrir un accès sécurisé aux ressources réseau.
+                    	Permettre une authentification unique (Single Sign-On)
+                        .</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="py-20 px-8 glass mx-8 my-20 rounded-3xl overflow-hidden relative">
+        <div class="grid md:grid-cols-2 gap-12 relative z-10">
+            <div>
+                <h3 class="text-5xl font-extrabold mb-6">Travaillons <br><span class="electric-blue">Ensemble.</span></h3>
+                <div class="space-y-6 mt-12">
+                    <a href="mailto:contact@sergelavoe.com" class="flex items-center text-xl hover:neon-pink transition">
+                        <i data-lucide="mail" class="mr-4"></i> sergelavoe@gmail.com
+                    </a>
+                    <div class="flex space-x-6 pt-6">
+                        <i data-lucide="linkedin" class="w-8 h-8 cursor-pointer hover:electric-blue"></i>
+                        <i data-lucide="github" class="w-8 h-8 cursor-pointer hover:electric-blue"></i>
+                        <i data-lucide="phone" class="w-8 h-8 cursor-pointer hover:neon-pink"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Interactive Map Placeholder -->
+            <div class="h-64 bg-gray-900 rounded-2xl overflow-hidden border border-white/10 relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10"></div>
+                <iframe class="w-full h-full grayscale invert opacity-50" src="https://maps.app.goo.gl/3rtfsv5SW99cMqGh7" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-xs text-gray-600 uppercase tracking-widest">
+        &copy; 2024 Serge kodjo LAVOE — Tous droits réservés
+    </footer>
+
+    <script>
+        // Initialisation Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor Movement
+        const cursor = document.getElementById('cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        // Animations GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Text Animation
+        const rotator = document.querySelector('#text-rotator');
+        const lines = rotator.children;
+        let current = 0;
+
+        function rotateText() {
+            gsap.to(lines[current], { y: -30, opacity: 0, duration: 0.5 });
+            current = (current + 1) % lines.length;
+            gsap.fromTo(lines[current], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 });
+        }
+        setInterval(rotateText, 3000);
+
+        // Scroll Animations
+        gsap.utils.toArray('.project-card').forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: "top 90%" },
+                y: 50, opacity: 0, duration: 1, ease: "power4.out"
+            });
+        });
+
+        gsap.from('.reveal', {
+            scrollTrigger: { trigger: '.reveal', start: "top 80%" },
+            x: -100, opacity: 0, duration: 1.5, ease: "power3.out"
+        });
+    </script>
+</body>
+</html>
